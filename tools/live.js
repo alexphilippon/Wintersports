@@ -47,6 +47,8 @@ if (require.main === module) {
   const url = `https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=${races[id].raceid}`;
   (file ? Promise.resolve(fs.readFileSync(file, 'utf8')) : fetch(url).then((r) => { if (!r.ok) throw new Error('FIS : HTTP ' + r.status); return r.text(); })).then((html) => {
     const p = parseLive(html), f = path.join(root, 'data', 'live.json');
+    { const R = require('../js/data.js').RACES[id], tz = R && require('./tz.js').PLACE_TZ[R.place], [yy, mm, dd] = R ? R.date.split('-').map(Number) : [];   // horaires des manches : heure locale FIS → heure de Paris
+      if (tz) ['run1', 'run2'].forEach((k) => { if (p.runs[k]) p.runs[k] = require('./tz.js').toParis(yy, mm, dd, p.runs[k], tz).time; }); }
     const db = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { races: {} };
     if (!p.hasResults && db.races[id] && db.races[id].hasResults) { console.log(id + ' : la page FIS est repassée en start list (2e manche) ; classement de la 1re manche conservé.'); return; }
     db.races[id] = { raceid: races[id].raceid, source: url, fetched: new Date().toISOString(), run1: p.runs.run1 || null, run2: p.runs.run2 || null, run2status: p.status || '', hasResults: p.hasResults, seed1: (p.rows.find((r) => r.rank === 1) || {}).time || '', qualify: 30, rows: p.rows, out: p.out };
