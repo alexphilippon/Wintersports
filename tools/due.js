@@ -12,7 +12,7 @@ const args = process.argv.slice(2), now = args.includes('--now') ? new Date(args
 const H = 3600e3, tech = (r) => r.disc === 'GS' || r.disc === 'SL';
 Object.values(D.RACES).forEach((r0) => {
   const r = Object.assign({}, r0, ov[r0.id] ? { time: ov[r0.id].time } : {});
-  if (r.cancelled || rs[r.id]) return;
+  if (r.cancelled || (ov[r0.id] && ov[r0.id].status === 'cancelled') || rs[r.id]) return;
   const start = G.raceStart(r), dt = (start - now) / H;
   if (dt > 0 && dt < 40 && !sl[r.id]) console.log(`STARTLIST ${r.id} ${r.place} ${r.disc} départ ${start.toISOString()} (dans ${dt.toFixed(1)} h)`);
   if (dt <= 0 && tech(r) && dt > -3 && !(lv[r.id] && lv[r.id].hasResults)) console.log(`LIVE_MANCHE1 ${r.id} ${r.place} ${r.disc} départ ${start.toISOString()}`);

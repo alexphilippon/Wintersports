@@ -42,7 +42,7 @@
     file: null, draws: {}, // résultats officiels lus dans data/results.json, tirages calculés
     startlists: null,      // start lists FIS lues dans data/startlists.json (voir tools/startlist.js)
     addl: { M: [], W: [] }, // skieurs ajoutés depuis une start list (data/extra-athletes.json, voir tools/add-missing.js)
-    overrides: {}, extra: [], aliases: {},
+    overrides: {}, fileOvr: {}, extra: [], aliases: {},
     admin: { race: null, msg: '' },
     contacts: {}, contactsOn: false, // e-mails des joueurs (admin seulement)
   };
@@ -120,7 +120,7 @@
   /** Recalcule tout ce qui dérive des données brutes : surcharges du calendrier, liste de skieurs, choix et résultats (alias appliqués). */
   function recompute() {
     if (state.demo) return;
-    G.setOverrides(state.overrides);
+    G.setOverrides(Object.assign({}, state.fileOvr, state.overrides));   // annulations du fichier data/time-overrides.json + surcharges de l'admin (prioritaires)
     rebuildAthletes();
     const fix = (p) => { const q = Object.assign({}, p); ['a', 'b', 'd'].forEach((k) => { if (q[k]) q[k] = canon(q[k]); }); return q; };
     const picks = {};
@@ -2079,7 +2079,8 @@
   const loadTimes = () => fetch('data/time-overrides.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => {
     const sg = JSON.stringify((j && j.races) || {}); if (sg === state.timesSig) return; state.timesSig = sg;
     Object.entries((j && j.races) || {}).forEach(([id, o]) => { if (D.RACES[id] && o && o.time) { if (!D.RACES[id].time0) D.RACES[id].time0 = D.RACES[id].time; D.RACES[id].time = o.time; D.RACES[id].timeKnown = true; } });
-    scheduleRender(); setTimeout(movedCheck, 400); setTimeout(dnsAlertCheck, 600);
+    state.fileOvr = {}; Object.entries((j && j.races) || {}).forEach(([id, o]) => { if (D.RACES[id] && o && o.status === 'cancelled') state.fileOvr[id] = { status: 'cancelled', note: o.note || '' }; });
+    recompute(); scheduleRender(); setTimeout(movedCheck, 400); setTimeout(dnsAlertCheck, 600);
   }).catch(() => {});
   loadTimes(); setInterval(() => { if (document.visibilityState === 'visible') loadTimes(); }, 60000);
   const loadLive = () => fetch('data/live.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.races) { const sg = JSON.stringify(j); if (sg !== state.liveSig) { state.liveSig = sg; state.live = j; scheduleRender(); setTimeout(dnsAlertCheck, 600); } } }).catch(() => {});

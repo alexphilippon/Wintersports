@@ -17,7 +17,7 @@ const decode = (s) => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 const flat = (h) => decode(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, '|')).replace(/[\s|]*\|[\s|]*/g, '|');
 const { PLACE_TZ, toParis } = require('./tz.js');
 const now = new Date();
-const mine = Object.values(D.RACES).filter((r) => fis[r.id] && !r.cancelled && G.raceStart(r) > now && G.raceStart(r) - now < hours * 3600e3 * 4);
+const mine = Object.values(D.RACES).filter((r) => fis[r.id] && !r.cancelled && !(ov.races[r.id] && ov.races[r.id].status === 'cancelled') && G.raceStart(r) > now && G.raceStart(r) - now < hours * 3600e3 * 4);
 const events = [...new Set(mine.map((r) => fis[r.id].eventid))];
 (async () => {
   const diffs = [];
