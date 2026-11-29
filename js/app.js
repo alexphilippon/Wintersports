@@ -875,7 +875,7 @@
   function raceCard(race, opts) {
     opts = opts || {};
     const done = !race.cancelled && !!resOf(race), start = G.raceStart(race);
-    const wait = !opts.noWait && !done && start <= now() ? '<span class="rcard__st rcard__st--wait">Résultat en attente</span>' : '';
+    const wait = !opts.noWait && !done && !race.cancelled && start <= now() ? '<span class="rcard__st rcard__st--wait">Résultat en attente</span>' : '';
     return `<div class="rcard rcard--${race.gender}">
       <span class="rcard__date">${esc(dayOf(race.date))}</span>
       <strong class="rcard__place">${fl(placeLabel(race))}</strong>
@@ -901,7 +901,7 @@
       } else if (eff) tail = liveChip(liveOf(r), eff);
       return `<li class="lb lb--${r.gender}"><span class="lb__tag">${discBadge(r)} <span class="gender gender--${r.gender}">${genderLabel(r)}</span></span>${eff ? `<strong>${skn(eff)}</strong>${tail}` : '<span class="none">aucun choix</span>'}</li>`;
     }).join('');
-    const todo = races.filter((r) => !resOf(r)), done = races.filter((r) => resOf(r)).sort((a, b) => G.raceStart(b) - G.raceStart(a));
+    const todo = races.filter((r) => !r.cancelled && !resOf(r)), done = races.filter((r) => r.cancelled || resOf(r)).sort((a, b) => G.raceStart(b) - G.raceStart(a));
     return `<section>
       <div class="lockbar"><div class="lockbar__t"><strong>${fl(s.name)}</strong><span class="lock" role="img" aria-label="Choix verrouillés" title="Choix verrouillés">${LOCK_SVG}</span></div>
         <ul class="lockbar__mine" aria-label="Mes choix">${mine}</ul></div>
