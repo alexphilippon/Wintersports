@@ -2023,7 +2023,7 @@
       return;
     }
   }
-  const MV_KEY = 'skigame.moved';
+  const MV_KEY = 'skigame.moved', mvShown = new Set();
   const mvGet = () => { try { return JSON.parse(localStorage.getItem(MV_KEY) || '{}') || {}; } catch (e) { return {}; } };
   /* ---------- Note d'information à l'arrivée sur le site (data/notice.json) : une fois par note et par navigateur, tant qu'elle est valide ---------- */
   const NT_KEY = 'skigame.notice';
@@ -2053,8 +2053,11 @@
       const sess = sessionOf(r); if (!sess || G.sessionState(sess, t) !== 'ouverte') continue;
       const group = list.filter((x) => sessionOf(x) === sess);
       group.forEach((x) => { seen[x.id + '@' + x.time] = 1; });
+      // une seule fois par session et par navigateur : une fois la fenêtre vue (ou fermée), elle ne revient plus, même si d'autres horaires bougent
+      if (seen['S' + sess.id] || mvShown.has(sess.id)) { try { localStorage.setItem(MV_KEY, JSON.stringify(seen)); } catch (e) { /* ignoré */ } continue; }
       const dlOld = Math.min(...active(sortedRaces(sess)).map((x) => G.raceStart(Object.assign({}, x, { time: x.time0 || x.time })).getTime()));
       if (!(G.sessionDeadline(sess).getTime() > dlOld)) { try { localStorage.setItem(MV_KEY, JSON.stringify(seen)); } catch (e) { /* ignoré */ } continue; }   // la deadline (1re course de la session) n'a pas bougé : rien à signaler
+      mvShown.add(sess.id); seen['S' + sess.id] = 1;   // la fenêtre va s'afficher : plus jamais pour cette session
       try { localStorage.setItem(MV_KEY, JSON.stringify(seen)); } catch (e) { /* ignoré */ }
       const dl = G.sessionDeadline(sess), todo = active(sortedRaces(sess)).filter((x) => !lockedRace(x) && !isConfirmed(myPicks()[x.id], x));
       openModal(`<div class="gate"><p class="gate__kicker">Départ reporté</p>
