@@ -26,8 +26,9 @@
    "fetched": "2026-11-27T17:57:35.778Z"
   },
   "M06": {
-   "time": "19:00",
-   "fetched": "2026-12-03T11:10:00.000Z"
+   "status": "cancelled",
+   "note": "Course annul\u00e9e (FIS), non report\u00e9e",
+   "fetched": "2026-12-03T17:40:00.000Z"
   },
   "M07": {
    "time": "19:00",
