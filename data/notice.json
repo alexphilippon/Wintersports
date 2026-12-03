@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-03-m06-annulee",
+ "kicker": "Descente annulée",
+ "title": "Session 5 rouverte : tu peux changer tes choix",
+ "text": [
+  "La descente messieurs de Beaver Creek d’aujourd’hui (jeudi 3 décembre) est **annulée** par la FIS, sans report.",
+  "Les skieurs choisis pour cette course sont **libérés** : tu peux les reprendre pour une autre course de la session, par exemple la descente de demain.",
+  "La session reste **ouverte jusqu’à vendredi 4 décembre à 19 h** (départ de la descente de demain). Les choix de tous les joueurs restent masqués d’ici là."
+ ],
+ "session": 5,
+ "button": "Voir mes choix",
+ "from": "2026-12-03T17:00:00Z",
+ "until": "2026-12-04T18:00:00Z"
+}

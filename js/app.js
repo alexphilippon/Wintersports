@@ -2025,6 +2025,25 @@
   }
   const MV_KEY = 'skigame.moved';
   const mvGet = () => { try { return JSON.parse(localStorage.getItem(MV_KEY) || '{}') || {}; } catch (e) { return {}; } };
+  /* ---------- Note d'information à l'arrivée sur le site (data/notice.json) : une fois par note et par navigateur, tant qu'elle est valide ---------- */
+  const NT_KEY = 'skigame.notice';
+  let noticeData = null;
+  function noticeCheck() {
+    if (!noticeData || (!state.user && !state.demo)) return;
+    const m = $('#modal'); if (!m || !m.hidden) return;
+    const n = noticeData, t = now().getTime();
+    if (!n.id || (n.from && t < Date.parse(n.from)) || (n.until && t > Date.parse(n.until))) return;
+    let seen = {}; try { seen = JSON.parse(localStorage.getItem(NT_KEY) || '{}') || {}; } catch (e) { /* ignoré */ }
+    if (seen[n.id]) return;
+    seen[n.id] = 1; try { localStorage.setItem(NT_KEY, JSON.stringify(seen)); } catch (e) { /* ignoré */ }
+    const rich = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    openModal(`<div class="gate"><p class="gate__kicker">${esc(n.kicker || 'Information')}</p>
+      <h2 class="gate__title">${esc(n.title || '')}</h2>
+      ${(n.text || []).map((x) => `<p class="gate__lead">${rich(x)}</p>`).join('')}
+      <button type="button" class="btn btn--brique gate__go" ${n.session ? `data-gate-go="${esc(String(n.session))}"` : 'data-close'}>${esc(n.button || 'J’ai compris')}</button></div>`);
+  }
+  const loadNotice = () => fetch('data/notice.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => { noticeData = j && j.id ? j : null; setTimeout(noticeCheck, 300); }).catch(() => {});
+
   function movedCheck() {
     if (!state.user && !state.demo) return;
     const m = $('#modal'); if (!m || !m.hidden) return;
@@ -2051,7 +2070,7 @@
     if (c) c.innerHTML = countdownText(new Date(c.dataset.dl));
     const lk = Object.values(D.RACES).filter((r) => lockedRace(r)).length;
     if (lk !== state.lockN) { state.lockN = lk; recompute(); }   // une clôture vient de passer : les tirages au sort des joueurs sans choix se déclenchent
-    if (!document.hidden) { movedCheck(); dnsAlertCheck(); noPickAlertCheck(); }
+    if (!document.hidden) { noticeCheck(); movedCheck(); dnsAlertCheck(); noPickAlertCheck(); }
     gateCheck();
   }, 30000);
 
@@ -2085,6 +2104,7 @@
     state.fileOvr = {}; Object.entries((j && j.races) || {}).forEach(([id, o]) => { if (D.RACES[id] && o && o.status === 'cancelled') state.fileOvr[id] = { status: 'cancelled', note: o.note || '' }; });
     recompute(); scheduleRender(); setTimeout(movedCheck, 400); setTimeout(dnsAlertCheck, 600);
   }).catch(() => {});
+  loadNotice(); setInterval(() => { if (document.visibilityState === 'visible') loadNotice(); }, 300000);
   loadTimes(); setInterval(() => { if (document.visibilityState === 'visible') loadTimes(); }, 60000);
   const loadLive = () => fetch('data/live.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.races) { const sg = JSON.stringify(j); if (sg !== state.liveSig) { state.liveSig = sg; state.live = j; scheduleRender(); setTimeout(dnsAlertCheck, 600); } } }).catch(() => {});
   loadLive(); setInterval(() => { if (document.visibilityState === 'visible') loadLive(); }, 60000);
