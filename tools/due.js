@@ -16,5 +16,5 @@ Object.values(D.RACES).forEach((r0) => {
   const start = G.raceStart(r), dt = (start - now) / H;
   if (dt > 0 && dt < 40 && !sl[r.id]) console.log(`STARTLIST ${r.id} ${r.place} ${r.disc} départ ${start.toISOString()} (dans ${dt.toFixed(1)} h)`);
   if (dt <= 0 && tech(r) && dt > -3 && !(lv[r.id] && lv[r.id].hasResults)) console.log(`LIVE_MANCHE1 ${r.id} ${r.place} ${r.disc} départ ${start.toISOString()}`);
-  if (dt < -(tech(r) ? 4.5 : 2.5) && dt > -72) console.log(`RESULTATS ${r.id} ${r.place} ${r.disc} départ ${start.toISOString()} (il y a ${(-dt).toFixed(1)} h)`);
+  if (dt < -(tech(r) ? 3.25 : 1.25) && dt > -72) console.log(`RESULTATS ${r.id} ${r.place} ${r.disc} départ ${start.toISOString()} (il y a ${(-dt).toFixed(1)} h)`);
 });
