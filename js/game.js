@@ -22,13 +22,13 @@
   // Surcharges posées par l'admin : { raceId: { status:'cancelled', date, time, place, moved:true } }
   let OVR = {};
   function setOverrides(o) { OVR = o || {}; }
-  /** Course avec ses éventuelles surcharges. `cancelled` : annulée. `moved` : reportée (elle a alors sa propre deadline). */
+  /** Course avec ses éventuelles surcharges. `cancelled` : annulée. `moved` : reportée (elle a alors sa propre deadline). `reopened` : choix rouverts jusqu'au départ de la course (deadline propre). */
   function raceOf(id) {
     const r = D.RACES[id], o = OVR[id];
     if (!r || !o) return r;
     return Object.assign({}, r, {
       date: o.date || r.date, time: o.time || r.time, place: o.place || r.place,
-      timeKnown: o.time ? true : r.timeKnown, cancelled: o.status === 'cancelled', moved: !!o.moved, note: o.note || '',
+      timeKnown: o.time ? true : r.timeKnown, cancelled: o.status === 'cancelled', moved: !!o.moved, reopened: !!o.reopened, note: o.note || '',
       originalDate: r.date,
     });
   }
@@ -39,7 +39,7 @@
   /** Courses qui fixent le calendrier de la session : ni annulées ni reportées (sauf si toutes le sont). */
   function anchorRaces(session) {
     const act = activeRaces(session);
-    const fixed = act.filter((r) => !r.moved);
+    const fixed = act.filter((r) => !r.moved && !r.reopened);
     return fixed.length ? fixed : act.length ? act : sessionRaces(session);
   }
   function sessionDeadline(session) {
@@ -52,7 +52,7 @@
   const sessionOfRace = (id) => D.SESSIONS.concat([D.WORLDS]).find((s) => s.races.includes(id));
   /** Moment où les choix d'une course se verrouillent : la deadline de la session, ou le nouveau départ si la course est reportée. */
   function raceLockTime(race) {
-    return race.moved ? raceStart(race) : sessionDeadline(sessionOfRace(race.id));
+    return race.moved || race.reopened ? raceStart(race) : sessionDeadline(sessionOfRace(race.id));
   }
   const raceLocked = (race, now) => now >= raceLockTime(race);
   /** 'ouverte' (choix possibles) | 'en cours' (choix verrouillés) | 'terminée' */

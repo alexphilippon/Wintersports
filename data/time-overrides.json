@@ -52,7 +52,9 @@
   },
   "W10": {
    "time": "19:00",
-   "fetched": "2026-12-03T11:10:00.000Z"
+   "fetched": "2026-12-03T11:10:00.000Z",
+   "reopen": true,
+   "note": "Choix rouverts jusqu\u2019au d\u00e9part"
   },
   "W06": {
    "status": "cancelled",
@@ -63,6 +65,10 @@
    "status": "cancelled",
    "note": "Course annul\u00e9e (FIS)",
    "fetched": "2026-12-03T11:10:00.000Z"
+  },
+  "M11": {
+   "reopen": true,
+   "note": "Choix rouverts jusqu\u2019au d\u00e9part"
   }
  }
 }

@@ -154,7 +154,7 @@
     // Tirages figés (config/draws) : ils l'emportent sur le calcul, pour qu'un tirage déjà annoncé ne bouge plus jamais
     const SD = state.storedDraws || {};
     // Courses rouvertes après une clôture erronée (heure locale lue comme heure de Paris) : un tirage figé avant la vraie clôture ne compte pas
-    const REOPENED = ['M06'];
+    const REOPENED = ['M06'].concat(Object.keys(state.fileOvr || {}).filter((id) => state.fileOvr[id].reopened));
     Object.entries(SD).forEach(([rid, by]) => Object.entries(by || {}).forEach(([pid, st]) => {
       if (!st || !st.ath) return;
       if (REOPENED.includes(rid) && !(st.ts >= G.raceLockTime(G.raceOf(rid)).getTime())) return;
@@ -483,6 +483,7 @@
   }
   function raceRow(race, session) {
     const flag = race.cancelled ? '<span class="flag flag--off">Annulée</span>'
+      : race.reopened ? `<span class="flag flag--moved" title="Choix rouverts jusqu’au départ de la course">Choix rouverts jusqu’au départ (${esc(hourText(G.raceStart(race)))})</span>`
       : race.moved ? `<span class="flag flag--moved" title="Choix modifiable jusqu’au nouveau départ">Reportée du ${esc(shortOf(race.originalDate))}, départ ${esc(hourText(G.raceStart(race)))}</span>` : '';
     const pick = race.cancelled ? '<span class="none">Course annulée : aucun choix</span>' : lockedRace(race) ? pickSummary(state.me, race) : pickEditor(race, session);
     return `<li class="race race--card race--${race.gender}${race.cancelled ? ' race--off' : ''}${doneCls(race)}">
@@ -2104,7 +2105,7 @@
   const loadTimes = () => fetch('data/time-overrides.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => {
     const sg = JSON.stringify((j && j.races) || {}); if (sg === state.timesSig) return; state.timesSig = sg;
     Object.entries((j && j.races) || {}).forEach(([id, o]) => { if (D.RACES[id] && o && o.time) { if (!D.RACES[id].time0) D.RACES[id].time0 = D.RACES[id].time; D.RACES[id].time = o.time; D.RACES[id].timeKnown = true; } });
-    state.fileOvr = {}; Object.entries((j && j.races) || {}).forEach(([id, o]) => { if (D.RACES[id] && o && o.status === 'cancelled') state.fileOvr[id] = { status: 'cancelled', note: o.note || '' }; });
+    state.fileOvr = {}; Object.entries((j && j.races) || {}).forEach(([id, o]) => { if (!D.RACES[id] || !o) return; if (o.status === 'cancelled') state.fileOvr[id] = { status: 'cancelled', note: o.note || '' }; else if (o.reopen) state.fileOvr[id] = { reopened: true, note: o.note || '' }; });
     recompute(); scheduleRender(); setTimeout(movedCheck, 400); setTimeout(dnsAlertCheck, 600);
   }).catch(() => {});
   loadNotice(); setInterval(() => { if (document.visibilityState === 'visible') loadNotice(); }, 300000);

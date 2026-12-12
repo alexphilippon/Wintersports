@@ -37,7 +37,7 @@ const events = [...new Set(mine.map((r) => fis[r.id].eventid))];
   if (!diffs.length) { console.log(`Horaires conformes (${mine.length} courses vérifiées sur ${events.length} événement(s)).`); return; }
   diffs.forEach((d) => console.log(d.why ? `${d.id} : ${d.why}` : `${d.id} : ${d.from} → ${d.to}`));
   if (write) {
-    diffs.filter((d) => d.to).forEach((d) => { ov.races[d.id] = { time: d.to, fetched: new Date().toISOString() }; });
+    diffs.filter((d) => d.to).forEach((d) => { ov.races[d.id] = Object.assign({}, ov.races[d.id], { time: d.to, fetched: new Date().toISOString() }); });
     fs.writeFileSync(ovF, JSON.stringify(ov, null, 1)); console.log('data/time-overrides.json mis à jour.');
   }
 })().catch((e) => { console.error(e.message); process.exit(1); });
