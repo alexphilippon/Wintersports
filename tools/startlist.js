@@ -58,6 +58,7 @@ function main() {
     db.races[id] = { raceid: races[id].raceid, run: 1, source: url, title: decode(title).trim(), fetched: at.toISOString(), start };
     fs.writeFileSync(out, JSON.stringify(db, null, 1).replace(/\{\s*"bib": (\d+),\s*"code": ("[^"]*"),\s*"name": ("[^"]*"),\s*"nat": ("[^"]*")\s*\}/g, '{ "bib": $1, "code": $2, "name": $3, "nat": $4 }') + '\n');
     console.log(`${id} : ${start.length} partants (dossards ${Math.min(...start.map((r) => r.bib))} à ${Math.max(...start.map((r) => r.bib))}) – ${db.races[id].title}`);
+    require('./add-missing.js').addMissing(id); // tout partant absent de la liste du jeu y est ajouté
   }).catch((e) => { console.error(e.message); process.exit(1); });
 }
 
