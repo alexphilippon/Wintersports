@@ -39,7 +39,7 @@
   /** Courses qui fixent le calendrier de la session : ni annulées ni reportées (sauf si toutes le sont). */
   function anchorRaces(session) {
     const act = activeRaces(session);
-    const fixed = act.filter((r) => !r.moved && !r.reopened);
+    const fixed = act.filter((r) => !r.moved && !r.reopened && !r.added);
     return fixed.length ? fixed : act.length ? act : sessionRaces(session);
   }
   function sessionDeadline(session) {
@@ -52,7 +52,7 @@
   const sessionOfRace = (id) => D.SESSIONS.concat([D.WORLDS]).find((s) => s.races.includes(id));
   /** Moment où les choix d'une course se verrouillent : la deadline de la session, ou le nouveau départ si la course est reportée. */
   function raceLockTime(race) {
-    return race.moved || race.reopened ? raceStart(race) : sessionDeadline(sessionOfRace(race.id));
+    return race.moved || race.reopened || race.added ? raceStart(race) : sessionDeadline(sessionOfRace(race.id));
   }
   const raceLocked = (race, now) => now >= raceLockTime(race);
   /** 'ouverte' (choix possibles) | 'en cours' (choix verrouillés) | 'terminée' */

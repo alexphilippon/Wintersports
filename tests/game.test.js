@@ -3,14 +3,14 @@ const D = require('../js/data.js');
 const G = require('../js/game.js');
 
 // ---- Calendrier
-assert.strictEqual(Object.values(D.RACES).filter((r) => r.kind !== 'mondial').length, 81, '81 courses CDM');
-assert.strictEqual(Object.values(D.RACES).filter((r) => r.gender === 'M' && r.kind !== 'mondial').length, 43);
+assert.strictEqual(Object.values(D.RACES).filter((r) => r.kind !== 'mondial').length, 82, '82 courses CDM');
+assert.strictEqual(Object.values(D.RACES).filter((r) => r.gender === 'M' && r.kind !== 'mondial').length, 44);
 assert.strictEqual(Object.values(D.RACES).filter((r) => r.gender === 'W' && r.kind !== 'mondial').length, 38);
 assert.strictEqual(D.SESSIONS.length, 21, '21 sessions');
 const inSessions = D.SESSIONS.flatMap((s) => s.races);
-assert.strictEqual(new Set(inSessions).size, 81, 'chaque course dans une seule session');
+assert.strictEqual(new Set(inSessions).size, 82, 'chaque course dans une seule session');
 const perDesk = [1, 2, 3].map((d) => D.SESSIONS.filter((s) => s.desk === d).reduce((n, s) => n + s.races.length, 0));
-assert.deepStrictEqual(perDesk, [30, 29, 22], 'desks 30/29/22');
+assert.deepStrictEqual(perDesk, [31, 29, 22], 'desks 31/29/22');
 assert.deepStrictEqual([1, 2, 3].map((d) => D.SESSIONS.filter((s) => s.desk === d).length), [8, 8, 5]);
 // les sessions sont chronologiques et dans les bornes de leur desk
 D.SESSIONS.forEach((s) => {
@@ -31,6 +31,10 @@ assert.strictEqual(G.pointsForRank(2), 80);
 assert.strictEqual(G.pointsForRank(30), 1);
 assert.strictEqual(G.pointsForRank(31), 0);
 assert.strictEqual(D.POINTS.length, 30);
+// course ajoutée : clôture à son propre départ, sans avancer celle de la session
+const s7 = D.SESSIONS[6], m44 = G.raceOf('M44');
+assert.strictEqual(G.raceLockTime(m44).toISOString(), '2026-12-17T11:00:00.000Z');
+assert.ok(G.sessionDeadline(s7) > G.raceStart(G.raceOf('M12')) - 24 * 3600e3 && G.sessionDeadline(s7) > G.raceLockTime(m44), 'deadline de session inchangée');
 
 // ---- Points
 const res = {

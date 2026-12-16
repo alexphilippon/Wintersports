@@ -25,7 +25,8 @@ M|9|Beaver Creek|2026-12-06|GS
 M|10|Val d'Isère|2026-12-12|GS
 M|11|Val d'Isère|2026-12-13|SL
 M|12|Val Gardena|2026-12-18|SG
-M|13|Val Gardena|2026-12-19|DH
+M|44|Val Gardena|2026-12-17|DH|1
+M|13|Val Gardena|2026-12-19|DH|2
 M|14|Alta Badia|2026-12-20|GS
 M|15|Alta Badia|2026-12-21|SL
 M|16|Madonna di Campiglio|2026-12-23|SL
@@ -118,6 +119,9 @@ W|40|Sun Valley|2027-03-25|SL
   ['W01', 'M01'].forEach((id) => { RACES[id].timeKnown = true; });
   // Sölden dames : le départ a été reporté à 10 h 30 le 24/10/2026, mais la session est clôturée à 10 h comme prévu (Rodolphe a pu jouer entre-temps).
 
+  // Course ajoutée en cours de saison : elle a sa propre clôture (son départ) et ne déplace pas celle de sa session.
+  Object.assign(RACES.M44, { time: '12:00', timeKnown: true, added: true });
+
   // Mondiaux de Crans-Montana (1er-14 février 2027), épreuves individuelles seulement. Barème ×3.
   const WORLDS_RAW = [
     ['W', 'SG', '2027-02-04', '11:15'],
@@ -152,7 +156,7 @@ W|40|Sun Valley|2027-03-25|SL
     { id: 4,  desk: 1, name: 'Copper Mountain et Killington',   races: mix([4, 5], [4, 5]) },
     { id: 5,  desk: 1, name: 'Beaver Creek et Tremblant',       races: mix([6, 9], [6, 7]) },
     { id: 6,  desk: 1, name: 'Beaver Creek et Val d’Isère', races: mix([10, 11], [8, 10]) },
-    { id: 7,  desk: 1, name: 'Val Gardena, Saint-Moritz et Alta Badia', races: mix([12, 14], [11, 13]) },
+    { id: 7,  desk: 1, name: 'Val Gardena, Saint-Moritz et Alta Badia', races: ['M44', ...mix([12, 14], [11, 13])] },
     { id: 8,  desk: 1, name: 'Alta Badia, Courchevel et Madonna',         races: ['M15', 'W14', 'M16'] },
     { id: 9,  desk: 2, name: 'Bormio et Gosau',                 races: mix([17, 18], [15, 16]) },
     { id: 10, desk: 2, name: 'Kranjska Gora et Flachau',        races: ['M19', 'M20', 'W17', 'W18'] },

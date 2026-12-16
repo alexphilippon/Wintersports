@@ -1,13 +1,13 @@
 {
- "id": "2026-12-12-rouverture-dimanche-haugan",
- "kicker": "Choix rouverts",
- "title": "Les choix de dimanche sont rouverts",
- "text": [
-  "Suite à la **blessure de Timon Haugan**, les choix sont rouverts pour dimanche : tu peux choisir ou modifier ton skieur pour le **slalom messieurs de Val d’Isère** (départ à 10 h) et le **super-G dames de Beaver Creek** (départ à 19 h).",
-  "Chaque course se verrouille **à son propre départ**. Les choix des autres joueurs restent masqués jusque-là, et un tirage au sort éventuel est refait au verrouillage."
- ],
- "session": 6,
- "button": "Voir mes choix",
- "from": "2026-12-12T20:00:00Z",
- "until": "2026-12-13T18:00:00Z"
+  "id": "2026-12-16-descente-ajoutee-gardena",
+  "kicker": "Course ajoutée",
+  "title": "Une descente en plus demain à Val Gardena",
+  "text": [
+    "La FIS a ajouté une **descente messieurs à Val Gardena, ce jeudi 17 décembre à 12 h**. Elle compte dans le jeu (desk 1) : choisis ton skieur **avant le départ**, sinon il sera tiré au sort.",
+    "Un skieur choisi pour cette course ne pourra pas être repris dans le même desk. La clôture des autres courses ne change pas."
+  ],
+  "session": 7,
+  "button": "Choisir mon skieur",
+  "from": "2026-12-16T00:00:00Z",
+  "until": "2026-12-17T11:00:00Z"
 }

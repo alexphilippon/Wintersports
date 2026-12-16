@@ -203,7 +203,7 @@
       sub = store.listen(handlers);
       lateT = setTimeout(() => { if (!state.picksReady) { state.picksLate = true; scheduleRender(); } }, 20000);   // les choix n'arrivent pas : on prévient
     };
-    store.onAuth((u) => { state.authReady = true; state.user = u; state.me = u ? u.uid : null; introRules(); if (u && subUid !== u.uid) startSync(u.uid); else if (!u) stopSync(); if (isAdmin() && !state.contactsOn) { state.contactsOn = true; store.listenContacts((m) => { state.contacts = m; scheduleRender(); }); } if (!state.demo) { state.authError = ''; scheduleRender(); } });
+    store.onAuth((u) => { state.authReady = true; state.user = u; state.me = u ? u.uid : null; introRules(); if (u && subUid !== u.uid) startSync(u.uid); else if (!u) stopSync(); if (isAdmin() && !state.contactsOn) { state.contactsOn = true; store.listenContacts((m) => { state.contacts = m; scheduleRender(); }); } if (!state.demo) { state.authError = ''; scheduleRender(); } if (u) setTimeout(noticeCheck, 1500); });
   }
   const fail = (e) => { alert('Enregistrement impossible : ' + (e && e.message ? e.message : e) + '\nVérifie ta connexion et réessaie.'); };
 
@@ -483,6 +483,7 @@
   }
   function raceRow(race, session) {
     const flag = race.cancelled ? '<span class="flag flag--off">Annulée</span>'
+      : race.added && !lockedRace(race) ? `<span class="flag flag--moved" title="Course ajoutée : choix ouverts jusqu’à son départ">Course ajoutée : choix jusqu’au départ (${esc(hourText(G.raceStart(race)))})</span>`
       : race.reopened ? `<span class="flag flag--moved" title="Choix rouverts jusqu’au départ de la course">Choix rouverts jusqu’au départ (${esc(hourText(G.raceStart(race)))})</span>`
       : race.moved ? `<span class="flag flag--moved" title="Choix modifiable jusqu’au nouveau départ">Reportée du ${esc(shortOf(race.originalDate))}, départ ${esc(hourText(G.raceStart(race)))}</span>` : '';
     const pick = race.cancelled ? '<span class="none">Course annulée : aucun choix</span>' : lockedRace(race) ? pickSummary(state.me, race) : pickEditor(race, session);
