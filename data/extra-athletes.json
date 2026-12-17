@@ -123,6 +123,14 @@
   { "id": "stephanie-jenal", "name": "Stephanie Jenal", "fis": "JENAL Stephanie", "nat": "SUI", "rank": null, "code": "516517", "from": "W08" },
   { "id": "ania-monica-caill", "name": "Ania Monica Caill", "fis": "CAILL Ania Monica", "nat": "ROU", "rank": null, "code": "465098", "from": "W08" },
   { "id": "stefanie-fleckenstein", "name": "Stefanie Fleckenstein", "fis": "FLECKENSTEIN Stefanie", "nat": "CAN", "rank": null, "code": "107697", "from": "W08" },
-  { "id": "nicole-begue", "name": "Nicole Begue", "fis": "BEGUE Nicole", "nat": "ARG", "rank": null, "code": "6537726", "from": "W10" }
+  { "id": "nicole-begue", "name": "Nicole Begue", "fis": "BEGUE Nicole", "nat": "ARG", "rank": null, "code": "6537726", "from": "W10" },
+  { "id": "jordina-caminal-santure", "name": "Jordina Caminal Santure", "fis": "CAMINAL SANTURE Jordina", "nat": "AND", "rank": null, "code": "25222", "from": "W11" },
+  { "id": "emy-charbonnier", "name": "Emy Charbonnier", "fis": "CHARBONNIER Emy", "nat": "FRA", "rank": null, "code": "198445", "from": "W11" },
+  { "id": "axelle-chevrier", "name": "Axelle Chevrier", "fis": "CHEVRIER Axelle", "nat": "FRA", "rank": null, "code": "198163", "from": "W11" },
+  { "id": "alina-willi", "name": "Alina Willi", "fis": "WILLI Alina", "nat": "SUI", "rank": null, "code": "516855", "from": "W11" },
+  { "id": "fabienne-wenger", "name": "Fabienne Wenger", "fis": "WENGER Fabienne", "nat": "SUI", "rank": null, "code": "516884", "from": "W11" },
+  { "id": "matilde-schwencke", "name": "Matilde Schwencke", "fis": "SCHWENCKE Matilde", "nat": "CHI", "rank": null, "code": "115279", "from": "W11" },
+  { "id": "alena-labastova", "name": "Alena Labastova", "fis": "LABASTOVA Alena", "nat": "CZE", "rank": null, "code": "155998", "from": "W11" },
+  { "id": "nikola-komorowska", "name": "Nikola Komorowska", "fis": "KOMOROWSKA Nikola", "nat": "POL", "rank": null, "code": "435500", "from": "W11" }
  ]
 }
