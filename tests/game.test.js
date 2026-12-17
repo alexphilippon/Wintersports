@@ -31,10 +31,10 @@ assert.strictEqual(G.pointsForRank(2), 80);
 assert.strictEqual(G.pointsForRank(30), 1);
 assert.strictEqual(G.pointsForRank(31), 0);
 assert.strictEqual(D.POINTS.length, 30);
-// course ajoutée : clôture à son propre départ, sans avancer celle de la session
-const s7 = D.SESSIONS[6], m44 = G.raceOf('M44');
-assert.strictEqual(G.raceLockTime(m44).toISOString(), '2026-12-17T11:00:00.000Z');
-assert.ok(G.sessionDeadline(s7) > G.raceStart(G.raceOf('M12')) - 24 * 3600e3 && G.sessionDeadline(s7) > G.raceLockTime(m44), 'deadline de session inchangée');
+// course ajoutée : elle avance la deadline de sa session à son départ
+const s7 = D.SESSIONS[6];
+assert.strictEqual(G.sessionDeadline(s7).toISOString(), '2026-12-17T11:00:00.000Z');
+assert.strictEqual(G.raceLockTime(G.raceOf('M12')).toISOString(), '2026-12-17T11:00:00.000Z');
 
 // ---- Points
 const res = {

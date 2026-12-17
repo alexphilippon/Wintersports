@@ -119,8 +119,8 @@ W|40|Sun Valley|2027-03-25|SL
   ['W01', 'M01'].forEach((id) => { RACES[id].timeKnown = true; });
   // Sölden dames : le départ a été reporté à 10 h 30 le 24/10/2026, mais la session est clôturée à 10 h comme prévu (Rodolphe a pu jouer entre-temps).
 
-  // Course ajoutée en cours de saison : elle a sa propre clôture (son départ) et ne déplace pas celle de sa session.
-  Object.assign(RACES.M44, { time: '12:00', timeKnown: true, added: true });
+  // Descente de Val Gardena ajoutée en cours de saison : elle compte dans la deadline de sa session, qui se clôt à son départ.
+  Object.assign(RACES.M44, { time: '12:00', timeKnown: true });
 
   // Mondiaux de Crans-Montana (1er-14 février 2027), épreuves individuelles seulement. Barème ×3.
   const WORLDS_RAW = [
