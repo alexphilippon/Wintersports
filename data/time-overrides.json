@@ -69,6 +69,11 @@
   "M11": {
    "reopen": true,
    "note": "Choix rouverts jusqu\u2019au d\u00e9part"
+  },
+  "M12": {
+   "status": "cancelled",
+   "note": "Course annul\u00e9e (FIS), non report\u00e9e",
+   "fetched": "2026-12-18T20:40:00.000Z"
   }
  }
 }
