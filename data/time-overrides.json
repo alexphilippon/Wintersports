@@ -74,6 +74,16 @@
    "status": "cancelled",
    "note": "Course annul\u00e9e (FIS), non report\u00e9e",
    "fetched": "2026-12-18T20:40:00.000Z"
+  },
+  "M13": {
+   "status": "cancelled",
+   "note": "Course annul\u00e9e (FIS), non report\u00e9e",
+   "fetched": "2026-12-19T15:50:00.000Z"
+  },
+  "W12": {
+   "status": "cancelled",
+   "note": "Course annul\u00e9e (FIS), non report\u00e9e",
+   "fetched": "2026-12-19T15:50:00.000Z"
   }
  }
 }
