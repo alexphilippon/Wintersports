@@ -72,7 +72,10 @@
   { "id": "stefano-pizzato", "name": "Stefano Pizzato", "fis": "PIZZATO Stefano", "nat": "ITA", "rank": null, "code": "6294496", "from": "M11" },
   { "id": "luca-carrick-smith", "name": "Luca Carrick-Smith", "fis": "CARRICK-SMITH Luca", "nat": "GBR", "rank": null, "code": "221605", "from": "M11" },
   { "id": "marco-abbruzzese", "name": "Marco Abbruzzese", "fis": "ABBRUZZESE Marco", "nat": "ITA", "rank": null, "code": "6294207", "from": "M44" },
-  { "id": "victor-haghighat", "name": "Victor Haghighat", "fis": "HAGHIGHAT Victor", "nat": "FRA", "rank": null, "code": "6191814", "from": "M44" }
+  { "id": "victor-haghighat", "name": "Victor Haghighat", "fis": "HAGHIGHAT Victor", "nat": "FRA", "rank": null, "code": "6191814", "from": "M44" },
+  { "id": "aleksander-andrienko", "name": "Aleksander Andrienko", "fis": "ANDRIENKO Aleksander", "nat": "AIN", "rank": null, "code": "481103", "from": "M14" },
+  { "id": "peder-lunder", "name": "Peder Lunder", "fis": "LUNDER Peder", "nat": "NOR", "rank": null, "code": "422951", "from": "M14" },
+  { "id": "lucas-kongsholm", "name": "Lucas Kongsholm", "fis": "KONGSHOLM Lucas", "nat": "SWE", "rank": null, "code": "502566", "from": "M14" }
  ],
  "W": [
   { "id": "petra-vlhova", "name": "Petra Vlhová", "fis": "VLHOVA Petra", "nat": "SVK", "rank": null, "code": "705423", "from": "W01" },
