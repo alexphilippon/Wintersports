@@ -10,7 +10,7 @@
   },
   "M04": {
    "status": "cancelled",
-   "note": "Course annul\u00e9e (FIS), non report\u00e9e",
+   "note": "Course annulée (FIS), non reportée",
    "fetched": "2026-11-28T21:50:00.000Z"
   },
   "M05": {
@@ -27,7 +27,7 @@
   },
   "M06": {
    "status": "cancelled",
-   "note": "Course annul\u00e9e (FIS), non report\u00e9e",
+   "note": "Course annulée (FIS), non reportée",
    "fetched": "2026-12-03T17:40:00.000Z"
   },
   "M07": {
@@ -54,45 +54,53 @@
    "time": "19:00",
    "fetched": "2026-12-03T11:10:00.000Z",
    "reopen": true,
-   "note": "Choix rouverts jusqu\u2019au d\u00e9part"
+   "note": "Choix rouverts jusqu’au départ"
   },
   "W06": {
    "status": "cancelled",
-   "note": "Course annul\u00e9e (FIS)",
+   "note": "Course annulée (FIS)",
    "fetched": "2026-12-03T11:10:00.000Z"
   },
   "W07": {
    "status": "cancelled",
-   "note": "Course annul\u00e9e (FIS)",
+   "note": "Course annulée (FIS)",
    "fetched": "2026-12-03T11:10:00.000Z"
   },
   "M11": {
    "reopen": true,
-   "note": "Choix rouverts jusqu\u2019au d\u00e9part"
+   "note": "Choix rouverts jusqu’au départ"
   },
   "M12": {
    "status": "cancelled",
-   "note": "Course annul\u00e9e (FIS), non report\u00e9e",
+   "note": "Course annulée (FIS), non reportée",
    "fetched": "2026-12-18T20:40:00.000Z"
   },
   "M13": {
    "status": "cancelled",
-   "note": "Course annul\u00e9e (FIS), non report\u00e9e",
+   "note": "Course annulée (FIS), non reportée",
    "fetched": "2026-12-19T15:50:00.000Z"
   },
   "W12": {
    "status": "cancelled",
-   "note": "Course annul\u00e9e (FIS), non report\u00e9e",
+   "note": "Course annulée (FIS), non reportée",
    "fetched": "2026-12-19T15:50:00.000Z"
   },
   "W13": {
    "status": "cancelled",
-   "note": "Course annul\u00e9e (FIS)",
+   "note": "Course annulée (FIS)",
    "fetched": "2026-12-20T18:50:00.000Z"
   },
   "M15": {
    "time": "17:45",
    "fetched": "2026-12-21T09:20:00.000Z"
+  },
+  "M16": {
+   "time": "17:45",
+   "fetched": "2026-12-21T09:11:28.666Z"
+  },
+  "W14": {
+   "time": "17:45",
+   "fetched": "2026-12-21T09:11:28.666Z"
   }
  }
 }
