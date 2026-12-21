@@ -137,6 +137,9 @@
   { "id": "matilde-schwencke", "name": "Matilde Schwencke", "fis": "SCHWENCKE Matilde", "nat": "CHI", "rank": null, "code": "115279", "from": "W11" },
   { "id": "alena-labastova", "name": "Alena Labastova", "fis": "LABASTOVA Alena", "nat": "CZE", "rank": null, "code": "155998", "from": "W11" },
   { "id": "nikola-komorowska", "name": "Nikola Komorowska", "fis": "KOMOROWSKA Nikola", "nat": "POL", "rank": null, "code": "435500", "from": "W11" },
-  { "id": "carole-agnelli", "name": "Carole Agnelli", "fis": "AGNELLI Carole", "nat": "ITA", "rank": null, "code": "6295580", "from": "W13" }
+  { "id": "carole-agnelli", "name": "Carole Agnelli", "fis": "AGNELLI Carole", "nat": "ITA", "rank": null, "code": "6295580", "from": "W13" },
+  { "id": "annabel-jallat", "name": "Annabel Jallat", "fis": "JALLAT Annabel", "nat": "FRA", "rank": null, "code": "198318", "from": "W14" },
+  { "id": "romy-ertl", "name": "Romy Ertl", "fis": "ERTL Romy", "nat": "GER", "rank": null, "code": "207083", "from": "W14" },
+  { "id": "eren-watanabe", "name": "Eren Watanabe", "fis": "WATANABE Eren", "nat": "JPN", "rank": null, "code": "308304", "from": "W14" }
  ]
 }
