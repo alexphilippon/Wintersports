@@ -153,8 +153,8 @@
     state.draws = G.autoDraws(res, meta, picks, { eligible, legacy30: ['W03'], players: state.players.map((p) => p.id), locked: (rid) => state.picksReady && lockedRace(G.raceOf(rid)) }); // tirages au sort : fonction pure des données publiques, donc vérifiables
     // Tirages figés (config/draws) : ils l'emportent sur le calcul, pour qu'un tirage déjà annoncé ne bouge plus jamais
     const SD = state.storedDraws || {};
-    // Courses rouvertes après une clôture erronée (heure locale lue comme heure de Paris) : un tirage figé avant la vraie clôture ne compte pas
-    const REOPENED = ['M06'].concat(Object.keys(state.fileOvr || {}).filter((id) => state.fileOvr[id].reopened));
+    // Courses rouvertes après une clôture erronée (heure locale lue comme heure de Paris ; M15 : horaire de nuit mal prévu) : un tirage figé avant la vraie clôture ne compte pas
+    const REOPENED = ['M06', 'M15'].concat(Object.keys(state.fileOvr || {}).filter((id) => state.fileOvr[id].reopened));
     Object.entries(SD).forEach(([rid, by]) => Object.entries(by || {}).forEach(([pid, st]) => {
       if (!st || !st.ath) return;
       if (REOPENED.includes(rid) && !(st.ts >= G.raceLockTime(G.raceOf(rid)).getTime())) return;

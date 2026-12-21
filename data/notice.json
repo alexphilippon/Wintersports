@@ -1,13 +1,13 @@
 {
-  "id": "2026-12-16-descente-ajoutee-gardena",
-  "kicker": "Course ajoutée",
-  "title": "Une descente en plus demain à Val Gardena",
-  "text": [
-    "La FIS a ajouté une **descente messieurs à Val Gardena, ce jeudi 17 décembre à 12 h**. Elle compte dans le jeu (desk 1) : choisis ton skieur **avant le départ**, sinon il sera tiré au sort.",
-    "Un skieur choisi pour cette course ne pourra pas être repris dans le même desk. La clôture des autres courses ne change pas."
-  ],
-  "session": 7,
-  "button": "Choisir mon skieur",
-  "from": "2026-12-16T00:00:00Z",
-  "until": "2026-12-17T11:00:00Z"
+ "id": "2026-12-21-slalom-alta-badia-17h45",
+ "kicker": "Horaire corrigé",
+ "title": "Les choix de la session 8 sont rouverts",
+ "text": [
+  "Le **slalom d’Alta Badia** est une course de nuit : la 1re manche part à **17 h 45** (et non le matin). Les choix de la session sont donc rouverts : tu peux choisir ou modifier tes skieurs jusqu’au départ.",
+  "Les choix des autres joueurs restent masqués jusque-là, et un éventuel tirage au sort est refait au verrouillage."
+ ],
+ "session": 8,
+ "button": "Voir mes choix",
+ "from": "2026-12-21T09:20:00Z",
+ "until": "2026-12-21T16:45:00Z"
 }

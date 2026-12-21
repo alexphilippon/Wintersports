@@ -89,6 +89,10 @@
    "status": "cancelled",
    "note": "Course annul\u00e9e (FIS)",
    "fetched": "2026-12-20T18:50:00.000Z"
+  },
+  "M15": {
+   "time": "17:45",
+   "fetched": "2026-12-21T09:20:00.000Z"
   }
  }
 }
