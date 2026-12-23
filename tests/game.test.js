@@ -185,3 +185,14 @@ console.log('Tous les tests passent.');
   const d = G.autoDraws({}, { W03: { pre: true, start } }, {}, { players: ['ancien', 'nouveau'], locked: () => true, eligible: (p) => p === 'ancien' }).W03;
   assert.deepStrictEqual(Object.keys(d), ['ancien']);
 }
+
+/* Skieur choisi absent de la liste de départ : déclaré DNS dans le résultat */
+{
+  const raw = { M14: [{ ath: 'x', rank: 1 }] };
+  const marked = G.markNonStarters(raw, { M14: new Set(['x', 'y']) }, { p1: { M14: { a: 'z' } }, p2: { M14: { a: 'y' } }, p3: { M14: { a: 'w', b: 'x' } } });
+  assert.deepStrictEqual(marked.M14.filter((e) => e.status === 'DNS').map((e) => e.ath), ['z', 'w'], 'absents du départ = DNS, un partant sans ligne ne l’est pas');
+  assert.strictEqual(G.effectiveAthlete({ a: 'w', b: 'x' }, marked, 'M14'), 'x', 'le remplaçant partant joue');
+  assert.strictEqual(raw.M14.length, 1, 'résultat d’origine intact');
+  assert.strictEqual(G.markNonStarters(raw, {}, { p1: { M14: { a: 'z' } } }).M14.length, 1, 'sans liste de départ : rien');
+  console.log('ok - non-partants absents de la liste de départ');
+}

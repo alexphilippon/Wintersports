@@ -135,7 +135,17 @@
       if (r.start && r.seed) meta[rid] = { seed: r.seed, start: r.start.map((x) => ({ bib: x.bib, ath: canon(x.ath) })) };
     });
     Object.entries(state.raw.results).forEach(([rid, entries]) => { res[rid] = (entries || []).map((e) => Object.assign({}, e, { ath: canon(e.ath) })); delete meta[rid]; });
-    state.results = res;
+    // Non-partants : un skieur choisi absent de la liste de départ n'apparaît pas dans le résultat FIS, il faut le déclarer DNS (remplaçant ou tirage au sort)
+    const starters = {}, startKeys = {};
+    Object.keys(res).forEach((rid) => {
+      const race = G.raceOf(rid); if (!race) return;
+      const sl = startListOf(race), fr = (fileRaces[rid] && fileRaces[rid].start) || [];
+      const set = new Set(fr.map((x) => canon(x.ath)));
+      ((sl && sl.rows) || []).forEach((r) => { if (r.ath) set.add(canon(r.ath)); });
+      starters[rid] = set;
+      startKeys[rid] = new Set(((sl && sl.rows) || []).map((r) => nameKey(r.name)));
+    });
+    state.results = G.markNonStarters(res, starters, picks, (rid, a) => startKeys[rid].has(nameKey(nameOf(a))));
     Object.values(res).forEach((l) => l.forEach((e) => { if (e.name && !ATH[e.ath]) RESNAMES[e.ath] = prettyFis(e.name); }));
     // Courses verrouillées dont la liste de départ est publiée : permet le tirage au sort des joueurs sans choix (sans attendre les résultats)
     Object.values(D.RACES).forEach((r) => {
@@ -150,7 +160,7 @@
     // Joueur sans aucun choix enregistré : tiré à partir de W03 (Gurgl, 21/11/2026) ; pas pour Sölden ni Levi, jamais de tirage rétroactif
     const NOPICK_FROM = Date.UTC(2026, 10, 21, 0, 0);
     const eligible = (pid, rid) => { const r = G.raceOf(rid); if (!r) return false; const lk = G.raceLockTime(r).getTime(); return firstPick[pid] !== undefined ? firstPick[pid] < lk : lk >= NOPICK_FROM; };
-    state.draws = G.autoDraws(res, meta, picks, { eligible, legacy30: ['W03'], players: state.players.map((p) => p.id), locked: (rid) => state.picksReady && lockedRace(G.raceOf(rid)) }); // tirages au sort : fonction pure des données publiques, donc vérifiables
+    state.draws = G.autoDraws(state.results, meta, picks, { eligible, legacy30: ['W03'], players: state.players.map((p) => p.id), locked: (rid) => state.picksReady && lockedRace(G.raceOf(rid)) }); // tirages au sort : fonction pure des données publiques, donc vérifiables
     // Tirages figés (config/draws) : ils l'emportent sur le calcul, pour qu'un tirage déjà annoncé ne bouge plus jamais
     const SD = state.storedDraws || {};
     // Courses rouvertes après une clôture erronée (heure locale lue comme heure de Paris ; M15 : horaire de nuit mal prévu) : un tirage figé avant la vraie clôture ne compte pas

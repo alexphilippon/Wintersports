@@ -76,6 +76,26 @@
     return ((results && results[raceId]) || []).find((e) => e.ath === athId) || null;
   }
   const isDNS = (results, raceId, ath) => { const e = findEntry(results, raceId, ath); return !!e && e.status === 'DNS'; };
+  /** Skieur choisi (titulaire ou remplaçant) absent de la liste de départ : la FIS ne le cite pas dans son résultat, on l'y ajoute en DNS.
+      starters : { raceId: Set des identifiants au départ } ; sans liste de départ, la course n'est pas touchée. isStarter : garde-fou (nom libre d'un partant). */
+  function markNonStarters(results, starters, picksByPlayer, isStarter) {
+    const out = Object.assign({}, results);
+    Object.keys(out).forEach((raceId) => {
+      const set = starters[raceId];
+      if (!set || !set.size) return;
+      const listed = new Set((out[raceId] || []).map((e) => e.ath)), add = [];
+      Object.values(picksByPlayer).forEach((m) => {
+        const p = (m || {})[raceId];
+        if (!p) return;
+        [p.a, p.b].forEach((a) => {
+          if (!a || listed.has(a) || set.has(a) || (isStarter && isStarter(raceId, a))) return;
+          listed.add(a); add.push({ ath: a, status: 'DNS' });
+        });
+      });
+      if (add.length) out[raceId] = out[raceId].concat(add);
+    });
+    return out;
+  }
   /** Athlète qui remplace un titulaire DNS : le remplaçant s'il a pris le départ, sinon le skieur tiré au sort (d), sinon personne. */
   function substitute(pick, results, raceId) {
     if (pick.b && !isDNS(results, raceId, pick.b)) return pick.b;
@@ -108,6 +128,7 @@
   function autoDraws(results, meta, picksByPlayer, opts) {
     const out = {};
     const o = opts || {};
+    const given = {};   // skieurs déjà attribués à un joueur par un tirage DNS du même desk : jamais deux fois le même
     const ids = (m) => m.start.slice().sort((x, y) => x.bib - y.bib).slice(0, 20);
     // Joueurs sans choix : copie de travail, pour qu'un skieur tiré une 1re fois soit grillé pour les courses suivantes du desk
     const work = {};
@@ -148,13 +169,14 @@
         if (!pk || !pk.a || pk.d || !isDNS(results, raceId, pk.a)) return;
         if (pk.b && !isDNS(results, raceId, pk.b)) return;
         const burnt = usedInDesk(deskIdOf(raceId), race.gender, picksByPlayer[pid], raceId, results);
+        const gk = `${pid}|${race.gender}|${deskIdOf(raceId)}`;
         const cands = ids(m).map((x) => x.ath)
-          .filter((id) => !burnt.has(id) && !isDNS(results, raceId, id));
+          .filter((id) => !burnt.has(id) && !isDNS(results, raceId, id) && !(given[gk] || []).includes(id));
         // graine : la liste de départ elle-même (20 premiers dossards, par ordre de dossard) : connue dès la start list, avant la 1re manche
         const sig = ids(m).map((x) => x.ath || '?').join(',');
         const seed = `${raceId}|${pid}|${sig}`;
         const d = drawSkier(seed, cands);
-        if (d) (out[raceId] = out[raceId] || {})[pid] = Object.assign({ seed, candidates: cands }, d);
+        if (d) { (out[raceId] = out[raceId] || {})[pid] = Object.assign({ seed, candidates: cands }, d); (given[gk] = given[gk] || []).push(d.ath); }
       });
     });
     return out;
@@ -274,7 +296,7 @@
 
   const api = {
     parisInstant, setOverrides, raceOf, raceStart, activeRaces, sessionOfRace, raceLockTime, raceLocked, sessionRaces, sessionDeadline, sessionEnd, sessionState,
-    pointsForRank, racePoints, FINALS_TOP, effectiveAthlete, substitute, drawSkier, autoDraws, scoreRace, worldsWinner, worldsBonus,
+    pointsForRank, racePoints, FINALS_TOP, effectiveAthlete, substitute, markNonStarters, drawSkier, autoDraws, scoreRace, worldsWinner, worldsBonus,
     pickAnalysis, sessionScore, deskScore, worldsScore, disciplineScore, generalScore, usedInDesk,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
