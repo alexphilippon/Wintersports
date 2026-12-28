@@ -142,6 +142,13 @@
   { "id": "carole-agnelli", "name": "Carole Agnelli", "fis": "AGNELLI Carole", "nat": "ITA", "rank": null, "code": "6295580", "from": "W13" },
   { "id": "annabel-jallat", "name": "Annabel Jallat", "fis": "JALLAT Annabel", "nat": "FRA", "rank": null, "code": "198318", "from": "W14" },
   { "id": "romy-ertl", "name": "Romy Ertl", "fis": "ERTL Romy", "nat": "GER", "rank": null, "code": "207083", "from": "W14" },
-  { "id": "eren-watanabe", "name": "Eren Watanabe", "fis": "WATANABE Eren", "nat": "JPN", "rank": null, "code": "308304", "from": "W14" }
+  { "id": "eren-watanabe", "name": "Eren Watanabe", "fis": "WATANABE Eren", "nat": "JPN", "rank": null, "code": "308304", "from": "W14" },
+  { "id": "anna-flatscher", "name": "Anna Flatscher", "fis": "FLATSCHER Anna", "nat": "SUI", "rank": null, "code": "516966", "from": "W16" },
+  { "id": "minna-bont", "name": "Minna Bont", "fis": "BONT Minna", "nat": "SUI", "rank": null, "code": "516939", "from": "W16" },
+  { "id": "juliette-fournier", "name": "Juliette Fournier", "fis": "FOURNIER Juliette", "nat": "SUI", "rank": null, "code": "516918", "from": "W16" },
+  { "id": "elese-sommerova", "name": "Elese Sommerova", "fis": "SOMMEROVA Elese", "nat": "CZE", "rank": null, "code": "155962", "from": "W16" },
+  { "id": "pia-sylvester-davik", "name": "Pia Sylvester-Davik", "fis": "SYLVESTER-DAVIK Pia", "nat": "NOR", "rank": null, "code": "426485", "from": "W16" },
+  { "id": "madeleine-beck", "name": "Madeleine Beck", "fis": "BECK Madeleine", "nat": "LIE", "rank": null, "code": "355069", "from": "W16" },
+  { "id": "mikayla-smyth", "name": "Mikayla Smyth", "fis": "SMYTH Mikayla", "nat": "NZL", "rank": null, "code": "415263", "from": "W16" }
  ]
 }
